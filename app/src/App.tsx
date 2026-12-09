@@ -6,12 +6,14 @@ import { Confirmation } from './components/Confirmation';
 import { PreferencesStep } from './components/PreferencesStep';
 import { Stepper } from './components/Stepper';
 import { WizardNav } from './components/WizardNav';
+import { validateAccount, type AccountErrors } from './lib/accountValidation';
 import { steps } from './lib/steps';
 import { defaultFormData, type FormData } from './types';
 
 export default function App() {
   const [formData, setFormData] = useState<FormData>(defaultFormData);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [accountErrors, setAccountErrors] = useState<AccountErrors>({});
   const [submitted, setSubmitted] = useState(false);
 
   function updateFormData(updates: Partial<FormData>) {
@@ -23,6 +25,23 @@ export default function App() {
   }
 
   function handleNext() {
+    const currentStepId = steps[currentStepIndex].id;
+
+    if (currentStepId === 'account') {
+      const errors = validateAccount({
+        fullName: formData.fullName,
+        workEmail: formData.workEmail,
+        password: formData.password,
+      });
+
+      if (Object.keys(errors).length > 0) {
+        setAccountErrors(errors);
+        return;
+      }
+
+      setAccountErrors({});
+    }
+
     setCurrentStepIndex((previous) => Math.min(steps.length - 1, previous + 1));
   }
 
@@ -33,6 +52,7 @@ export default function App() {
   function handleStartOver() {
     setFormData(defaultFormData);
     setCurrentStepIndex(0);
+    setAccountErrors({});
     setSubmitted(false);
   }
 
@@ -58,6 +78,7 @@ export default function App() {
                     workEmail: formData.workEmail,
                     password: formData.password,
                   }}
+                  errors={accountErrors}
                   onChange={updateFormData}
                 />
               )}
