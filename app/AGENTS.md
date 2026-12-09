@@ -15,7 +15,8 @@ Tests use Vitest and Testing Library.
 
 - Every field has a visible `<label>` whose text is the field's name (for example "Work email").
 - Buttons are named exactly "Back", "Next" and "Submit".
-- The stepper is an ordered list labelled "Progress"; the current step's item has `aria-current="step"`.
+- The stepper is a `<nav>` labelled "Progress" around an ordered list; the current step's item has
+  `aria-current="step"`.
 - A field with an error has `aria-invalid="true"` and `aria-describedby` pointing at the element that shows the
   error message text.
 - Form state lives in `App` (useState); moving between steps keeps what the user typed.
