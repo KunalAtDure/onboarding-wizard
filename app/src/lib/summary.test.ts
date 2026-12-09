@@ -10,7 +10,7 @@ const completeFormData: FormData = {
   jobTitle: 'Engineer',
   teamSize: '11-50',
   country: 'Singapore',
-  faxNumber: '+65 6123 4567',
+  phoneNumber: '+65 6123 4567',
   plan: 'team',
   productUpdates: true,
   agreeTerms: false,

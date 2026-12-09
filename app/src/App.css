@@ -82,6 +82,11 @@ body { margin: 0; }
   outline: 2px solid #0b1f33;
   outline-offset: 1px;
 }
+.field__error {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #c41e3a;
+}
 .field--radio-group { border: none; padding: 0; margin-inline: 0; }
 .field--radio-group .field__label { padding-inline: 0; }
 .field__radio-group {

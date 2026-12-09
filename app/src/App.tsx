@@ -7,11 +7,13 @@ import { PreferencesStep } from './components/PreferencesStep';
 import { Stepper } from './components/Stepper';
 import { WizardNav } from './components/WizardNav';
 import { steps } from './lib/steps';
+import { validateCompanyName, validatePhoneNumber } from './lib/validation';
 import { defaultFormData, type FormData } from './types';
 
 export default function App() {
   const [formData, setFormData] = useState<FormData>(defaultFormData);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [submitted, setSubmitted] = useState(false);
 
   function updateFormData(updates: Partial<FormData>) {
@@ -23,6 +25,27 @@ export default function App() {
   }
 
   function handleNext() {
+    const currentStepId = steps[currentStepIndex].id;
+
+    if (currentStepId === 'company') {
+      const companyNameError = validateCompanyName(formData.companyName);
+      const phoneNumberError = validatePhoneNumber(formData.phoneNumber);
+      const nextErrors: Partial<Record<keyof FormData, string>> = {};
+
+      if (companyNameError) {
+        nextErrors.companyName = companyNameError;
+      }
+      if (phoneNumberError) {
+        nextErrors.phoneNumber = phoneNumberError;
+      }
+
+      if (Object.keys(nextErrors).length > 0) {
+        setErrors(nextErrors);
+        return;
+      }
+    }
+
+    setErrors({});
     setCurrentStepIndex((previous) => Math.min(steps.length - 1, previous + 1));
   }
 
@@ -68,9 +91,10 @@ export default function App() {
                     jobTitle: formData.jobTitle,
                     teamSize: formData.teamSize,
                     country: formData.country,
-                    faxNumber: formData.faxNumber,
+                    phoneNumber: formData.phoneNumber,
                   }}
                   onChange={updateFormData}
+                  errors={errors}
                 />
               )}
               {currentStepId === 'preferences' && (

@@ -17,7 +17,7 @@ describe('steps', () => {
   it('assigns the correct fields to the Company step', () => {
     expect(getStep('company')).toMatchObject({
       name: 'Company',
-      fieldNames: ['companyName', 'jobTitle', 'teamSize', 'country', 'faxNumber'],
+      fieldNames: ['companyName', 'jobTitle', 'teamSize', 'country', 'phoneNumber'],
     });
   });
 
