@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './App.css';
 import { AccountStep } from './components/AccountStep';
 import { CompanyStep } from './components/CompanyStep';
+import { Confirmation } from './components/Confirmation';
 import { PreferencesStep } from './components/PreferencesStep';
 import { Stepper } from './components/Stepper';
 import { WizardNav } from './components/WizardNav';
@@ -11,6 +12,7 @@ import { defaultFormData, type FormData } from './types';
 export default function App() {
   const [formData, setFormData] = useState<FormData>(defaultFormData);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const [submitted, setSubmitted] = useState(false);
 
   function updateFormData(updates: Partial<FormData>) {
     setFormData((previous) => ({ ...previous, ...updates }));
@@ -25,7 +27,13 @@ export default function App() {
   }
 
   function handleSubmit() {
-    // Placeholder: no action yet.
+    setSubmitted(true);
+  }
+
+  function handleStartOver() {
+    setFormData(defaultFormData);
+    setCurrentStepIndex(0);
+    setSubmitted(false);
   }
 
   const currentStepId = steps[currentStepIndex].id;
@@ -36,50 +44,56 @@ export default function App() {
         <h1 id="title">Create your account</h1>
         <p className="muted">Set up your workspace in three short steps.</p>
 
-        <Stepper currentStepIndex={currentStepIndex} />
+        {submitted ? (
+          <Confirmation formData={formData} onStartOver={handleStartOver} />
+        ) : (
+          <>
+            <Stepper currentStepIndex={currentStepIndex} />
 
-        <form className="wizard-form" onSubmit={(event) => event.preventDefault()}>
-          {currentStepId === 'account' && (
-            <AccountStep
-              value={{
-                fullName: formData.fullName,
-                workEmail: formData.workEmail,
-                password: formData.password,
-              }}
-              onChange={updateFormData}
-            />
-          )}
-          {currentStepId === 'company' && (
-            <CompanyStep
-              value={{
-                companyName: formData.companyName,
-                jobTitle: formData.jobTitle,
-                teamSize: formData.teamSize,
-                country: formData.country,
-                faxNumber: formData.faxNumber,
-              }}
-              onChange={updateFormData}
-            />
-          )}
-          {currentStepId === 'preferences' && (
-            <PreferencesStep
-              value={{
-                plan: formData.plan,
-                productUpdates: formData.productUpdates,
-                agreeTerms: formData.agreeTerms,
-              }}
-              onChange={updateFormData}
-            />
-          )}
+            <form className="wizard-form" onSubmit={(event) => event.preventDefault()}>
+              {currentStepId === 'account' && (
+                <AccountStep
+                  value={{
+                    fullName: formData.fullName,
+                    workEmail: formData.workEmail,
+                    password: formData.password,
+                  }}
+                  onChange={updateFormData}
+                />
+              )}
+              {currentStepId === 'company' && (
+                <CompanyStep
+                  value={{
+                    companyName: formData.companyName,
+                    jobTitle: formData.jobTitle,
+                    teamSize: formData.teamSize,
+                    country: formData.country,
+                    faxNumber: formData.faxNumber,
+                  }}
+                  onChange={updateFormData}
+                />
+              )}
+              {currentStepId === 'preferences' && (
+                <PreferencesStep
+                  value={{
+                    plan: formData.plan,
+                    productUpdates: formData.productUpdates,
+                    agreeTerms: formData.agreeTerms,
+                  }}
+                  onChange={updateFormData}
+                />
+              )}
 
-          <WizardNav
-            currentStepIndex={currentStepIndex}
-            totalSteps={steps.length}
-            onBack={handleBack}
-            onNext={handleNext}
-            onSubmit={handleSubmit}
-          />
-        </form>
+              <WizardNav
+                currentStepIndex={currentStepIndex}
+                totalSteps={steps.length}
+                onBack={handleBack}
+                onNext={handleNext}
+                onSubmit={handleSubmit}
+              />
+            </form>
+          </>
+        )}
       </section>
     </main>
   );
