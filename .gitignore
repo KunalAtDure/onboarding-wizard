@@ -1,0 +1,4 @@
+# dependencies (no trailing slash: also ignores the node_modules symlink in factory worktrees)
+node_modules
+dist
+.DS_Store
