@@ -12,7 +12,7 @@ export interface FormData {
   jobTitle: string;
   teamSize: TeamSize | '';
   country: Country | '';
-  faxNumber: string;
+  phoneNumber: string;
   plan: Plan;
   productUpdates: boolean;
   agreeTerms: boolean;
@@ -26,7 +26,7 @@ export const defaultFormData: FormData = {
   jobTitle: '',
   teamSize: '',
   country: '',
-  faxNumber: '',
+  phoneNumber: '',
   plan: 'starter',
   productUpdates: false,
   agreeTerms: false,

@@ -45,7 +45,7 @@ export const fields: FieldDescriptor[] = [
   { name: 'jobTitle', label: 'Job title', kind: 'text' },
   { name: 'teamSize', label: 'Team size', kind: 'select', options: teamSizeOptions },
   { name: 'country', label: 'Country', kind: 'select', options: countryOptions },
-  { name: 'faxNumber', label: 'Fax number', kind: 'text' },
+  { name: 'phoneNumber', label: 'Phone number', kind: 'text' },
   { name: 'plan', label: 'Plan', kind: 'radio', options: planOptions },
   { name: 'productUpdates', label: 'Send me product updates', kind: 'checkbox' },
   { name: 'agreeTerms', label: 'I agree to the terms of service', kind: 'checkbox' },

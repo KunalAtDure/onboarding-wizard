@@ -16,7 +16,7 @@ export const steps: StepDescriptor[] = [
   {
     id: 'company',
     name: 'Company',
-    fieldNames: ['companyName', 'jobTitle', 'teamSize', 'country', 'faxNumber'],
+    fieldNames: ['companyName', 'jobTitle', 'teamSize', 'country', 'phoneNumber'],
   },
   {
     id: 'preferences',

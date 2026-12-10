@@ -12,7 +12,7 @@ describe('fields', () => {
       'jobTitle',
       'teamSize',
       'country',
-      'faxNumber',
+      'phoneNumber',
       'plan',
       'productUpdates',
       'agreeTerms',
@@ -25,7 +25,7 @@ describe('fields', () => {
     expect(fields).toContainEqual({ name: 'password', label: 'Password', kind: 'password' });
     expect(fields).toContainEqual({ name: 'companyName', label: 'Company name', kind: 'text' });
     expect(fields).toContainEqual({ name: 'jobTitle', label: 'Job title', kind: 'text' });
-    expect(fields).toContainEqual({ name: 'faxNumber', label: 'Fax number', kind: 'text' });
+    expect(fields).toContainEqual({ name: 'phoneNumber', label: 'Phone number', kind: 'text' });
     expect(fields).toContainEqual({ name: 'productUpdates', label: 'Send me product updates', kind: 'checkbox' });
     expect(fields).toContainEqual({ name: 'agreeTerms', label: 'I agree to the terms of service', kind: 'checkbox' });
   });

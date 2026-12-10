@@ -7,23 +7,47 @@ import { PreferencesStep } from './components/PreferencesStep';
 import { Stepper } from './components/Stepper';
 import { WizardNav } from './components/WizardNav';
 import { steps } from './lib/steps';
+import { validateCompanyStep, type CompanyStepErrors } from './lib/validation';
 import { defaultFormData, type FormData } from './types';
 
 export default function App() {
   const [formData, setFormData] = useState<FormData>(defaultFormData);
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
   const [submitted, setSubmitted] = useState(false);
+  const [errors, setErrors] = useState<CompanyStepErrors>({});
 
   function updateFormData(updates: Partial<FormData>) {
     setFormData((previous) => ({ ...previous, ...updates }));
+    setErrors((previous) => {
+      const next = { ...previous };
+      for (const key of Object.keys(updates) as (keyof typeof updates)[]) {
+        delete next[key as keyof CompanyStepErrors];
+      }
+      return next;
+    });
   }
 
   function handleBack() {
     setCurrentStepIndex((previous) => Math.max(0, previous - 1));
+    setErrors({});
   }
 
   function handleNext() {
+    const currentStepId = steps[currentStepIndex].id;
+
+    if (currentStepId === 'company') {
+      const stepErrors = validateCompanyStep({
+        companyName: formData.companyName,
+        phoneNumber: formData.phoneNumber,
+      });
+      if (Object.keys(stepErrors).length > 0) {
+        setErrors(stepErrors);
+        return;
+      }
+    }
+
     setCurrentStepIndex((previous) => Math.min(steps.length - 1, previous + 1));
+    setErrors({});
   }
 
   function handleSubmit() {
@@ -34,6 +58,7 @@ export default function App() {
     setFormData(defaultFormData);
     setCurrentStepIndex(0);
     setSubmitted(false);
+    setErrors({});
   }
 
   const currentStepId = steps[currentStepIndex].id;
@@ -68,9 +93,10 @@ export default function App() {
                     jobTitle: formData.jobTitle,
                     teamSize: formData.teamSize,
                     country: formData.country,
-                    faxNumber: formData.faxNumber,
+                    phoneNumber: formData.phoneNumber,
                   }}
                   onChange={updateFormData}
+                  errors={errors}
                 />
               )}
               {currentStepId === 'preferences' && (
